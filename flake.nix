@@ -5,7 +5,6 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     flake-parts.url = "github:hercules-ci/flake-parts";
     blog.url = "github:cpwrs/blog";
-
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +30,7 @@
             pkgs.alejandra
             pkgs.age
             pkgs.nixos-anywhere
+            pkgs.secretspec
             inputs.agenix.packages.${pkgs.system}.default
           ];
         };
