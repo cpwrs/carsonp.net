@@ -4,6 +4,6 @@ in {
   users.users.carson = {
     isNormalUser = true;
     extraGroups = ["wheel"];
-    openssh.authorizedKeys.keys = builtins.attrValues keys.ssh.carson;
+    openssh.authorizedKeys.keys = builtins.attrValues keys.ssh.yubikey;
   };
 }
