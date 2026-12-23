@@ -58,5 +58,10 @@
     };
   };
 
-  environment.systemPackages = [pkgs.nh];
+  age.identityPaths = ["/etc/age/host.key"];
+
+  environment.systemPackages = [
+    pkgs.nh
+    pkgs.rage
+  ];
 }

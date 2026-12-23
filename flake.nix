@@ -2,7 +2,7 @@
   description = "NixOS configuration, development shell, and deployment script for my hub on the internet";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     flake-parts.url = "github:hercules-ci/flake-parts";
     blog.url = "github:cpwrs/blog";
     agenix = {
@@ -30,8 +30,7 @@
             pkgs.alejandra
             pkgs.age
             pkgs.nixos-anywhere
-            pkgs.secretspec
-            inputs.agenix.packages.${pkgs.system}.default
+            inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];
         };
 
@@ -40,13 +39,12 @@
 
           runtimeInputs = [
             pkgs.nixos-rebuild
-            pkgs.age
-            inputs.agenix.packages.${pkgs.system}.default
+            inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];
 
           text = ''
             set -euo pipefail
-            IP=$(agenix -d secrets/ip.age)
+            IP=$(agenix -d secrets/ip.age -i "$HOME/.config/age/identity.key")
 
             echo "Deploying to carson@$IP..."
 
