@@ -9,6 +9,7 @@ All apps are accessible under the `carsonp.net` domain behind an Nginx reverse p
 - `vault.carsonp.net` -> [vaultwarden](https://github.com/dani-garcia/vaultwarden) on `[::1]:8001`
 - `rss.carsonp.net` -> [miniflux](https://miniflux.app) on `[::1]:8002`
 - `anki.carsonp.net` -> [Anki sync server](https://docs.ankiweb.net/manual/sync-server) on `[::1]:8003`
+- `hs.carsonp.net` -> [headscale](https://headscale.net) on `[::1]:8004`
 - `*.carsonp.net` -> returns 404
 
 ### TLS Certification
