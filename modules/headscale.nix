@@ -26,7 +26,6 @@ in {
     locations."/" = {
       proxyPass = "http://${address}:${toString port}";
       proxyWebsockets = true;
-      recommendedProxySettings = true;
     };
   };
 }

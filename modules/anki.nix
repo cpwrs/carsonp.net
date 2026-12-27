@@ -7,8 +7,7 @@ in {
 
   services.anki-sync-server = {
     enable = true;
-    address = address;
-    port = port;
+    inherit address port;
 
     users = [
       {
@@ -23,7 +22,6 @@ in {
     forceSSL = true;
     locations."/" = {
       proxyPass = "http://[${address}]:${toString port}";
-      recommendedProxySettings = true;
     };
   };
 }

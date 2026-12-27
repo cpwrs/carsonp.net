@@ -22,7 +22,6 @@ in {
     forceSSL = true;
     locations."/" = {
       proxyPass = "http://[${address}]:${toString port}";
-      recommendedProxySettings = true;
     };
   };
 }

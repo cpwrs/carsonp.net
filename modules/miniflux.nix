@@ -20,7 +20,6 @@ in {
     forceSSL = true;
     locations."/" = {
       proxyPass = "http://${socketAddr}";
-      recommendedProxySettings = true;
     };
   };
 }

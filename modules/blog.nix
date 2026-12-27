@@ -15,7 +15,6 @@
     forceSSL = true;
     locations."/" = {
       proxyPass = "http://[${config.blog.address}]:${toString config.blog.port}";
-      recommendedProxySettings = true;
     };
   };
 }
